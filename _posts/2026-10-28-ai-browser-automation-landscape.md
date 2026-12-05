@@ -155,6 +155,8 @@ last_updated: 2026-10-29 15:51:32
 
 不少介绍说 Cloudflare Browser Run「兼容 Stagehand」，这一点要打个问号：Cloudflare 文档里的示例还是 v2 风格，而 Stagehand 从 v3 开始不再基于 Playwright，在 Workers 里运行新版本的兼容问题还有 issue 在跟踪，从 Workers 外部通过 CDP 连接问题不大。另一个现实问题是数据中心 IP，X、LinkedIn 这类网站会直接把你当机器人拦下，需要登录态的个人任务放在云端很痛苦。Cloudflare 的 `/crawl` 是一个用 Web Bot Auth 签名的 Agent，遵守 robots.txt，不绕过机器人防护，我觉得这代表了另一种未来：网站不再和 Agent 斗智斗勇，而是识别它、给它放行或限流。
 
+选型时可以把会话恢复拆成两步验收。先在测试页写入有有效期的 Cookie、localStorage 和 IndexedDB 的测试值，再写一个挂在 `window` 上的变量，断开控制端后重新连接，看看原页面还能不能接着用。再让服务端暂停并恢复浏览器，分别检查站点数据和页面内存。用 [Cloudbrowser 的浏览器生命周期](https://cloudbrowser.tv/docs/browsers) 做这个实验时，仅断开 CDP 后重连，四项都在。完成暂停和恢复后，原连接已断，同一个地址可以重新连上，Cookie、localStorage 和 IndexedDB 的测试值都读得到，`window` 上的变量已经消失。对需要跨任务恢复的流程，先确认应用回到了预期状态，再从已保存的步骤继续执行。
+
 ### 数据采集：能抓就别点
 
 典型方案：
