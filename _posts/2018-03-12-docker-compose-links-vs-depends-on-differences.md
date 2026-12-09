@@ -8,7 +8,7 @@ tags: [docker, docker-compose, linux, ]
 last_updated: 
 ---
 
-以下的内容适用于 `docker-compose` 版本 `version 2` 和 `version 3`。先来看 Docker 官方文档中关于 [Docker Compose and Django](https://docs.docker.com/compose/django/#/define-the-project-components)的例子，可以使用 `depends_on` 来访问容器中的数据
+以下的内容适用于 `docker-compose` 版本 `version 2` 和 `version 3`。先来看 Docker 官方文档中关于 [Docker Compose and Django](https://docs.docker.com/compose/gettingstarted/)的例子，可以使用 `depends_on` 来访问容器中的数据
 
     version: '2'
     services:
