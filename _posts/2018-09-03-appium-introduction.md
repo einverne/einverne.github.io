@@ -73,7 +73,7 @@ client 可以参考这里，支持 Ruby，Python，Java，JS，OC，PHP，C# 等
 ## 几个概念
 
 ### Appium Desired Capabilities
-大致可以认为 k-v 的配置，具体可以参考[官网](http://appium.io/docs/en/writing-running-appium/caps/)
+大致可以认为 k-v 的配置，具体可以参考[官网](https://appium.io/docs/en/latest/guides/caps/)
 
 ## SDK 辅助工具
 Android SDK 提供了一些辅助工具，大都在 SDK tools 目录下，不同系统可能命名方式有些差异，但基本都能够识别。
