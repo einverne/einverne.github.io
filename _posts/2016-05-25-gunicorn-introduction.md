@@ -35,10 +35,10 @@ last_updated:
     loglevel = 'info'
     logfile = '/var/log/gunicorn/gun_debug.log'
 
-其他的全部配置可以在 [setting](http://docs.gunicorn.org/en/latest/settings.html#settings) 中找到。
+其他的全部配置可以在 [setting](https://gunicorn.org/reference/settings/#settings) 中找到。
 
 ## 设计模式
-gunicorn 的[设计](http://docs.gunicorn.org/en/latest/design.html)，官方这篇说明清楚的解释了 同步 worker 和 异步 worker 的区别，如果你的应用程序接口有大量的 IO 操作推荐使用 异步 worker。
+gunicorn 的[设计](https://gunicorn.org/design/)，官方这篇说明清楚的解释了 同步 worker 和 异步 worker 的区别，如果你的应用程序接口有大量的 IO 操作推荐使用 异步 worker。
 
 ## 重新加载配置
 首先要知道 master worker 的 pid 发送 `-HUP` 信号
@@ -52,4 +52,4 @@ gunicorn 的[设计](http://docs.gunicorn.org/en/latest/design.html)，官方这
 
 ## reference
 
-- <http://docs.gunicorn.org/en/latest/index.html>
+- <https://gunicorn.org/>
