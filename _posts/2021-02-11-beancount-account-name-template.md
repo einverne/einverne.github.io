@@ -13,13 +13,13 @@ last_updated:
 
 要入门 Beancount 的使用，其中最重要的第一步便是充分的认识 Beancount 中的账户概念，在复式记账中资金都是在账户与账户之间流转，因此账户就非常重要。但是因为 Beancount 的入门难度要远远超过其他的记账软件，所以迈出第一步就变得至关重要，迈出了这第一步后面就会发现 Beancount 能带来远超预期的收益。
 
-在 Beancount 中内置类几类账户，这几类账户会用来生成最后的 [[资产损益表]]、[[资产负债表]] 等等报表。这几类账户在之前的[文章](/post/2019/11/double-entry-bookkeeping.html)中也提及过：
+在 Beancount 中内置了五类核心账户类型（Five Core Account Types），这几类账户会用来生成最后的 [[资产损益表]]、[[资产负债表]] 等等报表，编写帐本的时候，每个账户的名称都必须以这五个英文单词作为顶级前缀。这几类账户在之前的[文章](https://blog.einverne.info/post/2019/11/double-entry-bookkeeping.html)中也提及过：
 
-- Assets
-- Income
-- Expense
-- Liabilities
-- Equity
+- Assets，资产，拥有的，现金，存款，投资等，余额使用 + 正数
+- Income，收入，流入口袋的来源，工资，奖金，投资收益等，负数（ - ） 表示
+- Expense，支出，花掉的钱，资金流出的去向，餐饮，房租，购物等等，使用正数表示
+- Liabilities，负债，欠别人的钱，或未来需要偿还的债务，信用卡，贷款，使用负数表示
+- Equity，权益，资产减去负债后的净值，主要用于初始化初期余额和年度结转，使用负数表示
 
 在 fava 展示损益表的时候会使用到 Income 和 Expense，而在展示负债表的时候会用到 Assets, Liabilities 和 Equity。
 
@@ -84,20 +84,25 @@ last_updated:
 
 对于国内的场景，可能还会有账户叫做支付宝余额，或者微信零钱。那么有这样的概念之后就可以轻松的定义出这样的账户。
 
-    ; 现金
-    2010-11-11 open Assets:Cash
+```
+; 现金
+2010-11-11 open Assets:Cash
 
-    ; 支付宝
-    2015-11-11 open Assets:Alipay:Balance ;"余额"
+; 支付宝
+2015-11-11 open Assets:Alipay:Balance ;"余额"
 
-    ; 微信余额
-    2010-01-01 open Assets:WeChat:Balance
+; 微信余额
+2010-01-01 open Assets:WeChat:Balance
 
-    ; 老虎证券
-    2018-06-01 open Assets:Broker:US:Tiger
+; 老虎证券
+2018-06-01 open Assets:Broker:US:Tiger
 
-    ; 银行账户来
-    2010-11-11 open Assets:DebitCard:CMB CNY
+; 银行账户
+2010-11-11 open Assets:DebitCard:CMB CNY
+2010-11-11 open Assets:DebitCard:HSBC HKD
+2010-11-11 open Assets:DebitCard:SMBC:Olive JPY
+2010-11-11 open Assets:DebitCard:Chase:Checking USD
+```
 
 去除上面这些比较好理解的实体账户，还有一类虚拟账户，比方说借钱给了张三 10000 元，那么就应该开一个「应收款」账户：
 
@@ -120,8 +125,12 @@ last_updated:
 
 收入账户也比较好理解，有多少收入便开通多少个收入账户。一般来说如果是月工资则会按序进入上面开的银行账户。如果年终有奖励则还会开一个 Bonus 的账户。
 
-    2010-11-11 open Income:Salary:Hooli CNY  	; "Regular Pay"
-    2010-11-11 open Income:Bonus:Hooli  CNY 	; "Annual bonus"
+```
+2010-11-11 open Income:Salary:Hooli CNY  	; "Regular Pay"
+2010-11-11 open Income:Bonus:Hooli  CNY 	; "Annual bonus"
+2010-11-11 open Income:Dividends CNY,JPY,USD ; 股息
+2010-11-11 open Income:Interest CNY,JPY,USD ; 利息
+```
 
 对于普通的收入账户比较明确，但是如果要记录比如未成熟的期权，股票等，则就稍微复杂一些，之后再用其他文章说明。
 
@@ -246,24 +255,26 @@ last_updated:
 
 当然我觉得个人没有必要划分的这么细，可以在使用的过程中再逐步增加分类。
 
-    ; 衣、鞋
-    2010-01-01 open Expenses:Dressup:Clothing
+```
+; 衣、鞋
+2010-01-01 open Expenses:Dressup:Clothing
 
-    ; 食
-    2010-01-01 open Expenses:Food:Drinks ;"饮料"
-    2010-01-01 open Expenses:Food:Fruits ;"水果"
+; 食
+2010-01-01 open Expenses:Food:Drinks ;"饮料"
+2010-01-01 open Expenses:Food:Fruits ;"水果"
 
-    ; 住
-    2010-11-11 open Expenses:House:Rent              ; 房租
-    2010-11-11 open Expenses:House:WaterElectricity     ; 水费、电费
-    2010-01-01 open Expenses:House:Gas ;"燃气"
+; 住
+2010-11-11 open Expenses:House:Rent              ; 房租
+2010-11-11 open Expenses:House:WaterElectricity     ; 水费、电费
+2010-01-01 open Expenses:House:Gas ;"燃气"
 
-    ; 行
-    2010-11-11 open Expenses:Transport:Public
-    2010-11-11 open Expenses:Transport:Taxi
+; 行
+2010-11-11 open Expenses:Transport:Public
+2010-11-11 open Expenses:Transport:Taxi
 
-    ; other
-    2010-01-01 open Expenses:Digital
+; other
+2010-01-01 open Expenses:Digital
+```
 
 开支分类这个事情也可以做的比较智能一些，比如通过学习，[自动进行分类](https://github.com/beancount/smart_importer)。
 
@@ -337,56 +348,54 @@ Expenses (all types)
 
 ### GnuCash
 
-      Adjustment
-      Auto
-          Fees
-          Gas
-          Parking
-          Repair and Maintenance
-      Bank Service Charge
-      Books
-      Cable
-      Charity
-      Clothes
-      Computer
-      Dining
-      Education
-      Entertainment
-          Music/Movies
-          Recreation
-          Travel
-      Gifts
-      Groceries
-      Hobbies
-      Insurance
-          Auto Insurance
-          Health Insurance
-          Life Insurance
-      Laundry/Dry Cleaning
-      Medical Expenses
-      Miscellaneous
-      Online Services
-      Phone
-      Public Transportation
-      Subscriptions
-      Supplies
-      Taxes
-          Federal
-          Medicare
-          Other Tax
-          Social Security
-          State/Province
-      Utilities
-          Electric
-          Garbage collection
-          Gas
-          Water
-
-
-### 其他模板
-
-- <https://github.com/mckelvin/beancount-boilerplate-cn/blob/dev/ledger/account.beancount>
+```
+Adjustment
+Auto
+  Fees
+  Gas
+  Parking
+  Repair and Maintenance
+Bank Service Charge
+Books
+Cable
+Charity
+Clothes
+Computer
+Dining
+Education
+Entertainment
+  Music/Movies
+  Recreation
+  Travel
+Gifts
+Groceries
+Hobbies
+Insurance
+  Auto Insurance
+  Health Insurance
+  Life Insurance
+Laundry/Dry Cleaning
+Medical Expenses
+Miscellaneous
+Online Services
+Phone
+Public Transportation
+Subscriptions
+Supplies
+Taxes
+  Federal
+  Medicare
+  Other Tax
+  Social Security
+  State/Province
+Utilities
+  Electric
+  Garbage collection
+  Gas
+  Water
+```
 
 ## reference
 
 - [个人 Beancount 模板](https://github.com/einverne/beancount-sample)
+- <https://github.com/mckelvin/beancount-boilerplate-cn/blob/dev/ledger/account.beancount>

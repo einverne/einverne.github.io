@@ -32,8 +32,6 @@ last_updated:
     wipefs -a /dev/sdc1
     mdadm --grow /dev/md1 --raid-devices=2
 
-
-
 first think about a partitioning scheme. usually there is no need to absolutely put everything on a single large partition. proxmox for instance puts disk images and whatnot into /var/lib/vz which then is an ideal mount point for a split partition.
 
 ## Install Debian
@@ -515,7 +513,6 @@ md2 : active raid10 sdd2[5] sdc2[4] sda2[3] sdb2[2]
 
 unused devices: <none>
 ```
-
 
 等待很长一段时间之后 RAID10 完成：
 

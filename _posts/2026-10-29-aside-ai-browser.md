@@ -24,7 +24,7 @@ Aside 的做法是把 Agent 直接放到浏览器里，复用你已有的 Cookie
 
 ## 和其他 AI 浏览器有什么不同
 
-过去一年我陆续用过 [Dia](https://blog.einverne.info/post/2025/08/dia-browser.html) 和 [Comet](https://blog.einverne.info/post/2025/09/comet-browser.html)，再往前还写过 [Arc 的初体验](https://blog.einverne.info/post/2022/09/arc-browser-first-impression.html)。Dia 更像是把 AI 对话做进了浏览器，擅长围绕当前页面聊天和辅助写作；Comet 以 Perplexity 的 AI 搜索为核心，问答体验很好，但长流程的自主任务一直不是它的强项。OpenAI 的 [[ChatGPT Atlas]] 更是在 2026 年 8 月就停止了服务，能力并回了 ChatGPT 桌面应用。
+过去一年我陆续用过 [Dia](https://blog.einverne.info/post/2025/08/dia-browser.html) 和 [Comet](https://blog.einverne.info/post/2025/09/comet-browser.html)，再往前还写过 [Arc 的初体验](https://blog.einverne.info/post/2022/09/arc-browser-first-impression.html)。Dia 更像是把 AI 对话做进了浏览器，擅长围绕当前页面聊天和辅助写作；Comet 以 Perplexity 的 AI 搜索为核心，问答体验很好，但长流程的自主任务一直不是它的强项。OpenAI 的 [[ChatGPT Atlas]] 更是在 2026 年 8 月就停止了服务，能力合并到了 ChatGPT 桌面应用。
 
 Aside 的重心明显不在「聊天」，而在「任务」。一个任务可以跨多个网站，持续几分钟甚至几个小时，中途可以暂停等你输入、请求审批，然后继续。官方给的示例几乎全是那种「登录之后才能做」的杂事：从 Rippling 下载工资单、收集各个平台的账单发票、从合同里提取日期、把仪表盘上的内容整理成待办。这些恰好是传统 RPA 脚本写起来麻烦、而通用聊天机器人又碰不到的工作。
 

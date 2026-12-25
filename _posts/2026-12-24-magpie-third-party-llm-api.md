@@ -7,7 +7,7 @@ description: "介绍 yetone 开源的 magpie 是什么、为什么用它来管�
 category: 经验总结
 tags: [magpie, apinebula, claude-code, codex, deepseek, llm-gateway, ai-coding, 大模型api, 效率工具, 开源]
 create_time: 2026-12-24 14:10:00
-last_updated: 2026-12-25 13:11:23
+last_updated: 2026-12-25 17:12:15
 ---
 
 今年年中的时候，我想体验一下新发布的 MiniMax M3，为了把模型接进 [[Claude Code]]，我使用了最原始的手动修改配置的方式，编辑 `~/.claude/settings.json`，填上接口地址、API Key，再把 Opus、Sonnet、Haiku 几个档位的模型名挨个改一遍。接一个模型还好，等手上同时有 [[Claude Code]] 和 [[Codex]]，又想在 [[DeepSeek]]、[[Kimi]]、智谱 GLM 之间换着用，这件事就变得很烦，工具不同，配置文件格式不同，接口协议也不同，同一个 API Key 要在好几个地方各贴一遍。中间尝试过一小段时间 [[cc-switch]]，但界面和使用体验都不如 magpie，所以今天就来介绍一下利用 magpie 来管理大语言模型，并在本地代理出不同格式的接口来使用。之前写 [PowerContext](https://blog.einverne.info/post/2026/10/powercontext-cross-session-agent-context.html) 的时候提过要单独写一篇 magpie，这篇就把它补上。
@@ -188,7 +188,7 @@ DeepSeek 这类不限制客户端的供应商就简单一些，只写供应商 I
 
 ```bash
 magpie provider test deepseek
-magpie provider test deepseek deepseek-v4-pro deepseek-v4-flash
+magpie provider test deepseek deepseek-v4-pro deepseek-flash
 ```
 
 在界面上也能做同样的事，打开 magpie 的「供应商」页，选中供应商，在模型列表里右键点击模型，选择「测试此模型」就可以单独测它。点「测试」会对每种已配置的接口各发一个小请求，点「测试模型」则会逐个测试已启用的模型。这些请求都可能消耗额度，中转站列出几十个模型时，先别急着批量测试。APINebula 还在常见问题里写明，禁止探针、压测和模型身份检测，违规的令牌可能被限流或封禁，只测准备使用的那一个模型就好。
@@ -219,7 +219,7 @@ magpie 搭配 Claude Code 有两种用法，按自己的情况选一种：
 magpie claude deepseek/deepseek-v4-pro
 
 # 可选，生成会话标题这类小任务换成便宜的模型
-magpie claude haiku deepseek/deepseek-v4-flash
+magpie claude haiku deepseek/deepseek-flash
 ```
 
 然后新开一个 Claude Code 会话，用的就是新模型了。以后想换模型，在会话里输入 `/model`，选标着 `via magpie` 的模型就行。

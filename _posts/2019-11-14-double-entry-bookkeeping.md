@@ -14,10 +14,12 @@ last_updated:
 首先什么是**复式记账**，相对复式来说的记账法是**单式记账**，我之前一直[在寻觅的记账软件](/post/2014/09/expense-app.html) 其实都是单式记帐，通过消费流水来记账，这种方式比较简单，只能够记录消费状况，其实对于自己财务的整体状况并不是很清楚，通过这样的记账方法最多只能统计到日常的消费状况，而无法回答诸如[[资产损益表]]、[[资产负债表]]等等个人帐务问题。并且对于信用卡消费还款这样的情况，单式记帐软件根本无法满足需求，而且如今个人的资金分散在支付宝，微信，银行卡，证券股票账户等等各种账户中，如果没有很好的管理，时间一长就非常难以追溯。就像 byvoid 在文章中所说的那样 ----"为什么要记账？实际上是要通过记录来增加对自我的认知。"
 
 ## prerequisite
+
 在继续看下去之前，有一些需要提前了解的概念：
 
-- assets（资产）, what you own(cash, money in bank)
-- Liabilities（负债）, what you owe(credit card account, money you owe your friends)
+- assets（资产）, what you own(cash, money in bank, investment and property)
+- Liabilities（负债）, what you owe(credit card account, money you owe your friends, loans, or mortgages)
+- Expenses （支出），used to track money or commodities you spend
 - Equity (净资产)
 - Dividend (红利，股息)，通过股票投资而获得的股息或红利
 
@@ -130,6 +132,7 @@ Debits 和 Credits 是经济交易中的双向流动：
 	2019-11-11 现金 	  -100
 
 ## Why accounting?
+
 更好的了解自己，认识自己的财务状况，这包括
 
 - 整理自己的账户 (Account)，现金，股票账户，甚至虚拟货币账户
@@ -138,11 +141,14 @@ Debits 和 Credits 是经济交易中的双向流动：
 - 通过了解自己的财务状况来优化自己的消费，比如不应该在某些方面过度开销
 
 ## Beancount
+
 Beancount 是一款开源的复制记账软件，基于纯文本，按照特定语法书写的记账规则，可以非常轻松的生成各种资产报表。
 
 > A double-entry bookkeeping computer language that lets you define financial transaction records in a text file, read them in memory, generate a variety of reports from them, and provides a web interface.
 
 源代码：<http://furius.ca/beancount/>
+
+Beancount 中所有的账户都必须归属于五大核心账户类型，分别是 Assets，Liabilities，Equity，Income 和 Expenses。编写帐本的时候必须以这五个单词作为开头顶级前缀。
 
 因为开源所以 Beancount 有无限的扩展性：
 
