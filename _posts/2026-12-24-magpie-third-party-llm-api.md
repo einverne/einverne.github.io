@@ -388,3 +388,4 @@ magpie 最有价值的地方是把「选哪个模型」和「用哪个工具」�
 
 如果你手上正好有一个闲置的 DeepSeek 或者 Kimi 的 Key，可以按照「添加供应商、测试、用 `claude-magpie` 开一个会话」这三步先试一下，整个过程不会改动你现有的 Claude Code 配置。
 
+我的博客即将同步至腾讯云开发者社区，邀请大家一同入驻：https://cloud.tencent.com/developer/support-plan?invite_code=jdsmzsmwv4r
